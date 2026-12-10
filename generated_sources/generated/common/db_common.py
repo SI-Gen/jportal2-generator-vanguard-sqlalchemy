@@ -1,27 +1,27 @@
-from functools import partial
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import sqlalchemy as sa
-from sqlalchemy.ext.declarative import declarative_base, declared_attr
+from sqlalchemy.orm import DeclarativeBase, MappedColumn, declared_attr, mapped_column
 
-if TYPE_CHECKING:
-    class Base:
-        metadata: sa.MetaData
-else:
-    Base = declarative_base()
 
-DBColumn = partial(sa.Column, nullable=False)
+class Base(DeclarativeBase):
+    pass
+
+
+def DBColumn(*args: Any, **kwargs: Any) -> MappedColumn[Any]:
+    kwargs.setdefault("nullable", False)
+    return mapped_column(*args, **kwargs)
 
 
 class DBMixin:
-    @declared_attr
+    @declared_attr.directive
     def __tablename__(cls: Any) -> str:
         name = str(getattr(cls, "__name__")).lower()
         if name.startswith("db_"):
             name = name[3:]
         return name
 
-    @declared_attr
+    @declared_attr.directive
     def __table_args__(cls: Any) -> dict:
         return {"schema": getattr(cls, "__schema__")}
 

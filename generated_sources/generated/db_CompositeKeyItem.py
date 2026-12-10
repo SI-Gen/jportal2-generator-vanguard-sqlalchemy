@@ -5,7 +5,7 @@
 from dataclasses import dataclass
 from typing import Optional
 import sqlalchemy as sa
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Mapped, Session
 from sqlalchemy.sql.expression import TextAsFrom
 
 from .common.db_common import DBMixin, Base, DBColumn
@@ -16,14 +16,14 @@ from .common.processing import process_bind_params, process_result_rec
 
 COMPOSITEKEYITEM_SCHEMA = "todolist_app"
 class DB_CompositeKeyItem(Base, DBMixin):
-    YearNo: int = DBColumn("yearno", sa.Integer(),
+    YearNo: Mapped[int] = DBColumn("yearno", sa.Integer(),
         primary_key=True,
         autoincrement=False)
-    ItemCode: str = DBColumn("itemcode", db_types.NonNullableString(length=8),
+    ItemCode: Mapped[str] = DBColumn("itemcode", db_types.NonNullableString(length=8),
         primary_key=True,
         autoincrement=False)
-    Amount: int = DBColumn("amount", sa.Integer())
-    Note: Optional[str] = DBColumn("note", sa.String(length=32),
+    Amount: Mapped[int] = DBColumn("amount", sa.Integer())
+    Note: Mapped[Optional[str]] = DBColumn("note", sa.String(length=32),
         nullable=True)
 
     __schema__ = COMPOSITEKEYITEM_SCHEMA

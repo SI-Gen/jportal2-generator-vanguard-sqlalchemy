@@ -1,3 +1,4 @@
+from sqlalchemy import text
 import datetime
 
 import pytest
@@ -24,11 +25,11 @@ def test_jsonInsertReturningSimple(postgres14p2_db):
     assert rec is not None
     session.commit()
 
-    res = postgres14p2_db.execute("SELECT ID, payload "
+    with postgres14p2_db.connect() as conn:
+        res = conn.execute(text("SELECT ID, payload "
                                   "FROM ToDoList_App.TestJSON "
-                                  "WHERE ID=" + str(rec.ID))
-
-    x = res.fetchone()
+                                  "WHERE ID=" + str(rec.ID)))
+        x = res.fetchone()
 
     assert (x[0] == rec.ID)
     assert (type(x[1]) == dict)

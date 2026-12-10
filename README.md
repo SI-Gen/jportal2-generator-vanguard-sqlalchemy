@@ -50,11 +50,11 @@ class DB_ToDoList(Base, DBMixin):
       return DB_ToDoList.ListTypeEnum(value)
 
 
-  ID: int = DBColumn("id", sa.Integer(), sa.Sequence("todolist_id_seq", metadata=Base.metadata, schema=TODOLIST_SCHEMA), primary_key=True, autoincrement=False)
-  ListName: str = DBColumn("listname", db_types.NonNullableString(length=255))
-  ListType: ListTypeEnum = DBColumn("listtype", sa.SmallInteger())
-  Description: str = DBColumn("description", db_types.NonNullableString(length=255))
-  LastUpdated: datetime = DBColumn("lastupdated", sa.DateTime(), default=datetime.now, onupdate=datetime.now)
+  ID: Mapped[int] = DBColumn("id", sa.Integer(), sa.Sequence("todolist_id_seq", metadata=Base.metadata, schema=TODOLIST_SCHEMA), primary_key=True, autoincrement=False)
+  ListName: Mapped[str] = DBColumn("listname", db_types.NonNullableString(length=255))
+  ListType: Mapped[ListTypeEnum] = DBColumn("listtype", sa.SmallInteger())
+  Description: Mapped[str] = DBColumn("description", db_types.NonNullableString(length=255))
+  LastUpdated: Mapped[datetime] = DBColumn("lastupdated", sa.DateTime(), default=datetime.now, onupdate=datetime.now)
 
   __schema__ = TODOLIST_SCHEMA
 
@@ -69,11 +69,14 @@ class DB_ToDoList(Base, DBMixin):
 - Usage in Python code:
 =====================
 
-This generated code leverages SQLAlchemy.
+This generated code leverages SQLAlchemy 2.0+ (typed declarative mapping with `Mapped[...]` / `mapped_column`).
 You need to install the following requirements:
 ```shell
-pip install sqlalchemy
+pip install "sqlalchemy>=2.0"
 ```
+
+Columns are annotated as `Mapped[T]`, so type checkers (pyright, mypy) see `instance.Field` as `T`
+and `DB_Table.Field` as a SQL column expression.
 
 Using the generated procs:
 ```python
@@ -82,7 +85,7 @@ res = db_ExampleTable.DB_ExampleTableSelectOne.execute(session, primary_key)
 
 If you want to use the standard alchemy way to select a record
 ```python
-res = session.query(db_ExampleTable.DB_ExampleTable).get(primary_key)
+res = session.get(db_ExampleTable.DB_ExampleTable, primary_key)
 ```
 
 Input:
@@ -138,7 +141,7 @@ from datetime import datetime
 from typing import List, Any, Optional
 
 import sqlalchemy as sa
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Mapped, Session
 from sqlalchemy.sql.expression import TextAsFrom
 
 from bbdcommon.database.db_common import DBMixin, Base, DBColumn
@@ -150,10 +153,10 @@ EXAMPLETABLE_SCHEMA = "contentstore"
 
 
 class DB_ExampleTable(Base, DBMixin):
-    ID: int = DBColumn("id", sa.BigInteger(), sa.Sequence("EXAMPLETABLESEQ", metadata=Base.metadata, schema=EXAMPLETABLE_SCHEMA), primary_key=True, autoincrement=False)
-    IntField: int = DBColumn("intfield", sa.Integer())
-    StandardString: str = DBColumn("standardstring", db_types.NonNullableString(length=64))
-    TMStamp: datetime = DBColumn("tmstamp", sa.DateTime(), default=datetime.now, onupdate=datetime.now)
+    ID: Mapped[int] = DBColumn("id", sa.BigInteger(), sa.Sequence("EXAMPLETABLESEQ", metadata=Base.metadata, schema=EXAMPLETABLE_SCHEMA), primary_key=True, autoincrement=False)
+    IntField: Mapped[int] = DBColumn("intfield", sa.Integer())
+    StandardString: Mapped[str] = DBColumn("standardstring", db_types.NonNullableString(length=64))
+    TMStamp: Mapped[datetime] = DBColumn("tmstamp", sa.DateTime(), default=datetime.now, onupdate=datetime.now)
 
     __schema__ = EXAMPLETABLE_SCHEMA
 

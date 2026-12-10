@@ -1,3 +1,4 @@
+from sqlalchemy import text
 import pytest
 
 
@@ -35,11 +36,11 @@ def test_JPortalInsertReturning(postgres14p2_db):
     assert rec is not None
     session.commit()
 
-    res = postgres14p2_db.execute("SELECT ID, ListName,ListType,Description,LastUpdated "
+    with postgres14p2_db.connect() as conn:
+        res = conn.execute(text("SELECT ID, ListName,ListType,Description,LastUpdated "
                                   "FROM ToDoList_App.ToDoList "
-                                  "WHERE ID=" + str(rec.ID))
-
-    x = res.fetchone()
+                                  "WHERE ID=" + str(rec.ID)))
+        x = res.fetchone()
 
     assert (x[0] == rec.ID)
 
@@ -61,11 +62,11 @@ def test_JPortalInsertWithoutReturning(postgres14p2_db, todolist_single_test_rec
                                LastUpdated=datetime.datetime.now())
     session.commit()
 
-    res = postgres14p2_db.execute("SELECT TodoList_ID, ItemName,ItemDescription "
+    with postgres14p2_db.connect() as conn:
+        res = conn.execute(text("SELECT TodoList_ID, ItemName,ItemDescription "
                                   "FROM ToDoList_App.ToDo_Item "
-                                  "WHERE TodoList_ID=" + str(todolist_single_test_record.ID))
-
-    x = res.fetchone()
+                                  "WHERE TodoList_ID=" + str(todolist_single_test_record.ID)))
+        x = res.fetchone()
 
     assert (x[0] == todolist_single_test_record.ID)
     assert (x[1] == "Item 1")

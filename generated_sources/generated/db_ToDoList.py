@@ -7,7 +7,7 @@ from datetime import datetime
 import enum
 from typing import List, Optional
 import sqlalchemy as sa
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Mapped, Session
 from sqlalchemy.sql.expression import TextAsFrom
 
 from .common.db_common import DBMixin, Base, DBColumn
@@ -33,13 +33,13 @@ class DB_ToDoList(Base, DBMixin):
             return value.value
 
 
-    ID: int = DBColumn("id", sa.Integer(),
+    ID: Mapped[int] = DBColumn("id", sa.Integer(),
         primary_key=True,
         autoincrement=True)
-    ListName: str = DBColumn("listname", db_types.NonNullableString(length=255))
-    ListType: ListTypeEnum = DBColumn("listtype", db_types.IntEnum(ListTypeEnum))
-    Description: str = DBColumn("description", db_types.NonNullableString(length=255))
-    LastUpdated: datetime = DBColumn("lastupdated", sa.DateTime(),
+    ListName: Mapped[str] = DBColumn("listname", db_types.NonNullableString(length=255))
+    ListType: Mapped[ListTypeEnum] = DBColumn("listtype", db_types.IntEnum(ListTypeEnum))
+    Description: Mapped[str] = DBColumn("description", db_types.NonNullableString(length=255))
+    LastUpdated: Mapped[datetime] = DBColumn("lastupdated", sa.DateTime(),
         default=datetime.now,
         onupdate=datetime.now)
 
