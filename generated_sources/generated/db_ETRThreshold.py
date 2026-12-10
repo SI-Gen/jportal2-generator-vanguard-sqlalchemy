@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Optional
 import sqlalchemy as sa
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Mapped, Session
 from sqlalchemy.sql.expression import TextAsFrom
 
 from .common.db_common import DBMixin, Base, DBColumn
@@ -17,22 +17,22 @@ from .common.processing import process_bind_params, process_result_rec
 
 ETRTHRESHOLD_SCHEMA = "todolist_app"
 class DB_ETRThreshold(Base, DBMixin):
-    ID: int = DBColumn("id", sa.Integer(),
+    ID: Mapped[int] = DBColumn("id", sa.Integer(),
         sa.Sequence("ETRTHRESHOLDSEQ", metadata=Base.metadata, schema=ETRTHRESHOLD_SCHEMA),
         primary_key=True,
         autoincrement=False)
-    YOA: int = DBColumn("yoa", sa.Integer())
-    StartAmount: int = DBColumn("startamount", sa.Numeric(precision=15, scale=2))
-    EndAmount: Optional[int] = DBColumn("endamount", sa.Numeric(precision=15, scale=2),
+    YOA: Mapped[int] = DBColumn("yoa", sa.Integer())
+    StartAmount: Mapped[int] = DBColumn("startamount", sa.Numeric(precision=15, scale=2))
+    EndAmount: Mapped[Optional[int]] = DBColumn("endamount", sa.Numeric(precision=15, scale=2),
         nullable=True)
-    TaxBaseAmount: Optional[int] = DBColumn("taxbaseamount", sa.Numeric(precision=15, scale=2),
+    TaxBaseAmount: Mapped[Optional[int]] = DBColumn("taxbaseamount", sa.Numeric(precision=15, scale=2),
         nullable=True)
-    Percentage: Optional[int] = DBColumn("percentage", sa.Numeric(precision=15, scale=2),
+    Percentage: Mapped[Optional[int]] = DBColumn("percentage", sa.Numeric(precision=15, scale=2),
         nullable=True)
-    Threshold: Optional[int] = DBColumn("threshold", sa.Numeric(precision=15, scale=2),
+    Threshold: Mapped[Optional[int]] = DBColumn("threshold", sa.Numeric(precision=15, scale=2),
         nullable=True)
-    UsrID: str = DBColumn("usrid", db_types.NonNullableString(length=16))
-    TMStamp: datetime = DBColumn("tmstamp", sa.DateTime(),
+    UsrID: Mapped[str] = DBColumn("usrid", db_types.NonNullableString(length=16))
+    TMStamp: Mapped[datetime] = DBColumn("tmstamp", sa.DateTime(),
         default=datetime.now,
         onupdate=datetime.now)
 

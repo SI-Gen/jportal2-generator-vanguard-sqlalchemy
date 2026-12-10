@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import List, Optional
 import sqlalchemy as sa
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Mapped, Session
 from sqlalchemy.sql.expression import TextAsFrom
 
 from .common.db_common import DBMixin, Base, DBColumn
@@ -17,13 +17,13 @@ from .common.processing import process_bind_params, process_result_rec, process_
 
 TODO_ITEM_SCHEMA = "todolist_app"
 class DB_ToDo_Item(Base, DBMixin):
-    ID: int = DBColumn("id", sa.Integer(),
+    ID: Mapped[int] = DBColumn("id", sa.Integer(),
         primary_key=True,
         autoincrement=True)
-    TodoList_ID: int = DBColumn("todolist_id", sa.Integer())
-    ItemName: str = DBColumn("itemname", db_types.NonNullableString(length=255))
-    ItemDescription: str = DBColumn("itemdescription", sa.Text())
-    LastUpdated: datetime = DBColumn("lastupdated", sa.DateTime(),
+    TodoList_ID: Mapped[int] = DBColumn("todolist_id", sa.Integer())
+    ItemName: Mapped[str] = DBColumn("itemname", db_types.NonNullableString(length=255))
+    ItemDescription: Mapped[str] = DBColumn("itemdescription", sa.Text())
+    LastUpdated: Mapped[datetime] = DBColumn("lastupdated", sa.DateTime(),
         default=datetime.now,
         onupdate=datetime.now)
 

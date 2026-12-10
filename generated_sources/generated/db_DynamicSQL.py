@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Optional
 import sqlalchemy as sa
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Mapped, Session
 from sqlalchemy.sql.expression import TextAsFrom
 
 from .common.db_common import DBMixin, Base, DBColumn
@@ -17,11 +17,11 @@ from .common.processing import process_bind_params
 
 DYNAMICSQL_SCHEMA = "todolist_app"
 class DB_DynamicSQL(Base, DBMixin):
-    Id: int = DBColumn("id", sa.Integer(),
+    Id: Mapped[int] = DBColumn("id", sa.Integer(),
         primary_key=True,
         autoincrement=False)
-    Sent: int = DBColumn("sent", sa.SmallInteger())
-    SendDateTime: Optional[datetime] = DBColumn("senddatetime", sa.DateTime(),
+    Sent: Mapped[int] = DBColumn("sent", sa.SmallInteger())
+    SendDateTime: Mapped[Optional[datetime]] = DBColumn("senddatetime", sa.DateTime(),
         nullable=True,
         default=datetime.now,
         onupdate=datetime.now)

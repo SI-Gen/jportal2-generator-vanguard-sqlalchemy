@@ -440,7 +440,11 @@ import enum
 from typing import ${typingNames?join(", ")}
 </#if>
 import sqlalchemy as sa
+<#if (database.flags?seq_contains("SQLAlchemy.generateSQLAlchemyBase"))>
+from sqlalchemy.orm import Mapped, Session<#if table.links?size gt 0>, relationship</#if>
+<#else>
 from sqlalchemy.orm import Session
+</#if>
 from sqlalchemy.sql.expression import TextAsFrom
 
 from .common.db_common import DBMixin, Base, DBColumn
@@ -484,7 +488,7 @@ class DB_${table.name}(Base, DBMixin):
     </#list>
     <#list table.fields as field>
 <#--        <#if field.name?lower_case != 'tmstamp'>-->
-    ${field.name}: ${getPythonType(false, field)} = DBColumn("${field.name?lower_case}", ${getSQLAlchemyColumnType(field, table)}${getColumnAttributes(field, table)})
+    ${field.name}: Mapped[${getPythonType(false, field)}] = DBColumn("${field.name?lower_case}", ${getSQLAlchemyColumnType(field, table)}${getColumnAttributes(field, table)})
 <#--        </#if>-->
     </#list>
 <#--backref="F_${getFkName(link table)}"-->
@@ -493,7 +497,7 @@ class DB_${table.name}(Base, DBMixin):
     # Foreign Key Links
         <#list table.getLinks() as link>
         <#if link.getName() != table.name>
-    F_${getFkName(link table)} = sa.orm.relationship(DB_${link.getName()}${getFkAdditionalParams(link, table)})
+    F_${getFkName(link table)} = relationship(DB_${link.getName()}${getFkAdditionalParams(link, table)})
         </#if>
         </#list>
     </#if>

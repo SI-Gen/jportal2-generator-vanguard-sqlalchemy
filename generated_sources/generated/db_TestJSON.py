@@ -5,7 +5,7 @@
 from dataclasses import dataclass
 from typing import Optional
 import sqlalchemy as sa
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Mapped, Session
 from sqlalchemy.sql.expression import TextAsFrom
 
 from .common.db_common import DBMixin, Base, DBColumn
@@ -15,10 +15,10 @@ from .common.processing import process_bind_params, process_result_rec
 
 TESTJSON_SCHEMA = "todolist_app"
 class DB_TestJSON(Base, DBMixin):
-    ID: int = DBColumn("id", sa.Integer(),
+    ID: Mapped[int] = DBColumn("id", sa.Integer(),
         primary_key=True,
         autoincrement=True)
-    Payload: str = DBColumn("payload", sa.JSON)
+    Payload: Mapped[str] = DBColumn("payload", sa.JSON)
 
     __schema__ = TESTJSON_SCHEMA
 

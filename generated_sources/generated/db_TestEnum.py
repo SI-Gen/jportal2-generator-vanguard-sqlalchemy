@@ -6,7 +6,7 @@ from dataclasses import dataclass
 import enum
 from typing import Optional
 import sqlalchemy as sa
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Mapped, Session
 from sqlalchemy.sql.expression import TextAsFrom
 
 from .common.db_common import DBMixin, Base, DBColumn
@@ -49,11 +49,11 @@ class DB_TestEnum(Base, DBMixin):
             return value.value
 
 
-    ID: int = DBColumn("id", sa.Integer(),
+    ID: Mapped[int] = DBColumn("id", sa.Integer(),
         primary_key=True,
         autoincrement=True)
-    NodeTypeCharEn: NodeTypeCharEnEnum = DBColumn("nodetypecharen", sa.String(length=1))
-    IntEn: IntEnEnum = DBColumn("inten", db_types.IntEnum(IntEnEnum))
+    NodeTypeCharEn: Mapped[NodeTypeCharEnEnum] = DBColumn("nodetypecharen", sa.String(length=1))
+    IntEn: Mapped[IntEnEnum] = DBColumn("inten", db_types.IntEnum(IntEnEnum))
 
     __schema__ = TESTENUM_SCHEMA
 

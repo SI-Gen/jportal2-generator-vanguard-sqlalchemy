@@ -5,6 +5,8 @@ import inspect
 from decimal import Decimal
 from typing import Optional, get_type_hints
 
+from sqlalchemy.orm import Mapped
+
 from generated import (
     DB_CompositeKeyItem,
     DB_CompositeKeyItemSelectOne,
@@ -22,11 +24,11 @@ def test_float_fields_are_annotated_as_int():
     table_hints = get_type_hints(DB_ETRThreshold)
     select_hints = get_type_hints(DB_ETRThresholdSelectOne)
 
-    assert table_hints["StartAmount"] is int
-    assert table_hints["EndAmount"] == Optional[int]
-    assert table_hints["TaxBaseAmount"] == Optional[int]
-    assert table_hints["Percentage"] == Optional[int]
-    assert table_hints["Threshold"] == Optional[int]
+    assert table_hints["StartAmount"] == Mapped[int]
+    assert table_hints["EndAmount"] == Mapped[Optional[int]]
+    assert table_hints["TaxBaseAmount"] == Mapped[Optional[int]]
+    assert table_hints["Percentage"] == Mapped[Optional[int]]
+    assert table_hints["Threshold"] == Mapped[Optional[int]]
 
     assert select_hints["StartAmount"] is int
     assert select_hints["EndAmount"] == Optional[int]

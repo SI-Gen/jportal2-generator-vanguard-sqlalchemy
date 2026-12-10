@@ -16,9 +16,8 @@ def postgres14p2_db_clean():
     """
     with PostgresContainer("postgres:14.2") as postgres:
         e = sqlalchemy.create_engine(postgres.get_connection_url())
-        result = e.execute("select version()")
-        print("RESULT: ", result.fetchone())
-        result.close()
+        with e.connect() as conn:
+            print("RESULT: ", conn.execute(text("select version()")).fetchone())
         try:
             yield e
         finally:
@@ -55,8 +54,9 @@ def postgres14p2_db(pytestconfig, generate_jportal, postgres14p2_db_clean):
     # takeon = open(os.path.join(parent, "generated_sources", "generated_sql", "ExampleDatabase.sql")).readlines()
     # takeon = ''.join([str(elem) for elem in takeon])
 
-    postgres14p2_db_clean.execute(text("DROP SCHEMA IF EXISTS todolist_app;"))
-    postgres14p2_db_clean.execute(text("CREATE SCHEMA IF NOT EXISTS todolist_app;"))
+    with postgres14p2_db_clean.begin() as conn:
+        conn.execute(text("DROP SCHEMA IF EXISTS todolist_app;"))
+        conn.execute(text("CREATE SCHEMA IF NOT EXISTS todolist_app;"))
     # postgres_db.execute(text("CREATE TABLE ToDoList_App.ToDoList ( ID serial )"))
     # postgres_db.execute(text("CREATE TABLE ToDoList_App.ToDo_item ( ID serial )"))
     # postgres14p2_db_clean.execute(text(takeon))
